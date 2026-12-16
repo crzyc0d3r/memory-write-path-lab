@@ -1,6 +1,6 @@
-# memory-write-path-lab
+# Comparing agent memory write paths
 
-A runnable demonstration that an agent memory system's reliability is decided at **write time**, not query time.
+Compare an append-only memory store with a graph store that validates facts as they arrive. See how their write policies affect updates, historical queries and answers that need several linked facts.
 
 Agent-native memory — memory built for an agent that keeps running — has to hold facts across sessions, update them when they change, drop the stale ones, and hand back the right piece on demand. That makes it a real data system, not a pile of saved chunks. Recent evaluation work that decomposes memory systems into four stages (representation, extraction, retrieval, maintenance) keeps finding the same thing: the systems that stay correct under fact updates and cross-session reasoning are the ones that add structure *as memory is written*. Flat stores fail the same way every time — superseded facts keep ranking well and come back as answers. This lab reproduces that result in a few hundred lines: one event stream, two write paths, ten questions.
 
@@ -30,27 +30,17 @@ Two structural takeaways the code makes concrete. A distinction the extractor ne
 
 | Path | Stage | Responsibility |
 |---|---|---|
-| `src/schemas.py` | 1 representation | Pydantic ontology: entity/relation types, source→target constraints, functional relations, bitemporal-lite `Fact` |
-| `src/extractor.py` | 2 extraction | deterministic sentence → typed-fact rules; where structure is decided |
-| `src/flat_store.py` | — | the bolt-on baseline: append-only chunks + overlap ranking |
-| `src/graph_store.py` | 3 retrieval + 4 maintenance | validated writes, local upsert/invalidation, typed queries, history queries, multi-hop joins |
-| `src/stream.py` | — | three-session scripted conversation stream with fact updates |
-| `bench.py` | — | ingests the stream into both stores, runs the ten queries, prints the scorecard |
-| `tests/test_bench.py` | — | locks the scorecard; proves ill-typed writes are rejected and upserts stay local |
+| [`src/schemas.py`](src/schemas.py) | 1 representation | Pydantic ontology: entity/relation types, source→target constraints, functional relations, bitemporal-lite `Fact` |
+| [`src/extractor.py`](src/extractor.py) | 2 extraction | deterministic sentence → typed-fact rules; where structure is decided |
+| [`src/flat_store.py`](src/flat_store.py) | — | the bolt-on baseline: append-only chunks + overlap ranking |
+| [`src/graph_store.py`](src/graph_store.py) | 3 retrieval + 4 maintenance | validated writes, local upsert/invalidation, typed queries, history queries, multi-hop joins |
+| [`src/stream.py`](src/stream.py) | — | three-session scripted conversation stream with fact updates |
+| [`bench.py`](bench.py) | — | ingests the stream into both stores, runs the ten queries, prints the scorecard |
+| [`tests/test_bench.py`](tests/test_bench.py) | — | locks the scorecard; proves ill-typed writes are rejected and upserts stay local |
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    E[three-session<br/>event stream] --> X[extractor<br/>write-time typing]
-    E -->|raw text| F[FlatStore<br/>append-only chunks]
-    X -->|typed, validated facts| G[GraphStore<br/>ontology + validity windows]
-    Q[ten queries:<br/>current facts, updates,<br/>multi-hop joins] --> F
-    Q --> G
-    F --> S[scorecard]
-    G --> S
-    S -->|stale answers vs<br/>local invalidation| T[takeaway: structure<br/>lives at write time]
-```
+![Comparing agent memory write paths · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

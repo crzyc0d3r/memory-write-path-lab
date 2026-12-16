@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="704" height="774" viewBox="0 0 704 774" role="img" aria-labelledby="title description">
+  <title id="title">Comparing agent memory write paths · Architecture and data flow</title>
+  <desc id="description">three-session event stream → extractor write-time typing. three-session event stream → FlatStore append-only chunks (raw text). extractor write-time typing → GraphStore ontology + validity windows (typed, validated facts). ten queries: current facts, updates, multi-hop joins → FlatStore append-only chunks. ten queries: current facts, updates, multi-hop joins → GraphStore ontology + validity windows. FlatStore append-only chunks → scorecard. GraphStore ontology + validity windows → scorecard. scorecard → takeaway: structure lives at write time (stale answers vs local invalidation).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="702" height="772" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M280.45,76.44 C252.78,92.24 220.35,110.76 191.51,127.23" class="edge-bg"/><path d="M280.45,76.44 C252.78,92.24 220.35,110.76 191.51,127.23" class="edge"/><polygon class="arrow" points="193.54,130.22 182.81,132.2 189.96,123.96"/></g>
+    <g class="gray"><path d="M442.5,57.7 C478.79,69.93 516.44,90.04 538,123 577.99,184.14 551.11,271.29 526.91,325.56" class="edge-bg"/><path d="M442.5,57.7 C478.79,69.93 516.44,90.04 538,123 577.99,184.14 551.11,271.29 526.91,325.56" class="edge"/><polygon class="arrow" points="530.28,326.88 522.68,334.71 523.73,323.85"/></g>
+    <g class="gray"><path d="M134.54,210.55 C150.69,239.66 173.51,280.82 192.31,314.74" class="edge-bg"/><path d="M134.54,210.55 C150.69,239.66 173.51,280.82 192.31,314.74" class="edge"/><polygon class="arrow" points="195.29,312.67 197.13,323.43 188.98,316.17"/></g>
+    <g class="gray"><path d="M416.87,222.4 C434.07,253.7 456.32,294.19 473.62,325.67" class="edge-bg"/><path d="M416.87,222.4 C434.07,253.7 456.32,294.19 473.62,325.67" class="edge"/><polygon class="arrow" points="476.77,323.91 478.57,334.67 470.45,327.38"/></g>
+    <g class="gray"><path d="M380.7,222.4 C373.77,248.76 362.1,280.58 343,304 339.13,308.75 334.86,313.26 330.3,317.54" class="edge-bg"/><path d="M380.7,222.4 C373.77,248.76 362.1,280.58 343,304 339.13,308.75 334.86,313.26 330.3,317.54" class="edge"/><polygon class="arrow" points="333.04,319.94 322.89,323.97 328.31,314.49"/></g>
+    <g class="gray"><path d="M461.09,414.67 C444.74,429.89 425.72,447.6 408.81,463.34" class="edge-bg"/><path d="M461.09,414.67 C444.74,429.89 425.72,447.6 408.81,463.34" class="edge"/><polygon class="arrow" points="411.47,465.79 401.48,470.17 406.56,460.52"/></g>
+    <g class="gray"><path d="M278.19,426.45 C291.06,438.53 304.76,451.37 317.3,463.14" class="edge-bg"/><path d="M278.19,426.45 C291.06,438.53 304.76,451.37 317.3,463.14" class="edge"/><polygon class="arrow" points="319.61,460.36 324.66,470.03 314.68,465.62"/></g>
+    <g class="gray"><path d="M363,541.33 C363,566.78 363,602.31 363,631.42" class="edge-bg"/><path d="M363,541.33 C363,566.78 363,602.31 363,631.42" class="edge"/><polygon class="arrow" points="366.61,631.31 363,641.61 359.4,631.31"/></g>
+    <g class="ink"><rect class="node" x="250" y="0" width="192" height="76" rx="14"/><circle class="well" cx="281" cy="38" r="20"/><use xlink:href="#i-wave" transform="translate(267.8,24.8) scale(.55)"/><text x="367" y="32.5" class="main">three-session</text><text x="367" y="55.5" class="sub">event stream</text></g>
+    <g class="green"><rect class="node" x="0" y="134.5" width="228" height="76" rx="14"/><circle class="well" cx="31" cy="172.5" r="20"/><use xlink:href="#i-pen" transform="translate(17.8,159.3) scale(.55)"/><text x="135" y="167" class="main">extractor</text><text x="135" y="190" class="sub">write-time typing</text></g>
+    <g class="green"><rect class="node" x="374.5" y="338.5" width="253" height="76" rx="14"/><circle class="well" cx="405.5" cy="376.5" r="20"/><use xlink:href="#i-db" transform="translate(392.3,363.3) scale(.55)"/><text x="522" y="371" class="main">FlatStore</text><text x="522" y="394" class="sub">append-only chunks</text></g>
+    <g class="green"><rect class="node" x="105" y="327" width="242" height="99" rx="14"/><circle class="well" cx="136" cy="376.5" r="20"/><use xlink:href="#i-db" transform="translate(122.8,363.3) scale(.55)"/><text x="247" y="359.5" class="main">GraphStore</text><text x="247" y="382.5" class="sub">ontology + validity</text><text x="247" y="405.5" class="sub">windows</text></g>
+    <g class="ink"><rect class="node" x="255.5" y="123" width="269" height="99" rx="14"/><circle class="well" cx="286.5" cy="172.5" r="20"/><use xlink:href="#i-loop" transform="translate(273.3,159.3) scale(.55)"/><text x="411" y="155.5" class="main">ten queries:</text><text x="411" y="178.5" class="sub">current facts, updates,</text><text x="411" y="201.5" class="sub">multi-hop joins</text></g>
+    <g class="green"><rect class="node" x="283" y="473" width="160" height="68" rx="14"/><circle class="well" cx="314" cy="507" r="20"/><use xlink:href="#i-scale" transform="translate(300.8,493.8) scale(.55)"/><text x="384" y="513" class="main">scorecard</text></g>
+    <g class="ink"><rect class="node" x="240.5" y="646" width="245" height="76" rx="14"/><circle class="well" cx="271.5" cy="684" r="20"/><use xlink:href="#i-pen" transform="translate(258.3,670.8) scale(.55)"/><text x="384" y="678.5" class="main">takeaway: structure</text><text x="384" y="701.5" class="sub">lives at write time</text></g>
+    <g class="gray"><rect class="pill" x="562.44" y="157.5" width="85" height="30" rx="10"/><text x="604.94" y="178.1" class="badge">raw text</text></g>
+    <g class="gray"><rect class="pill" x="187.33" y="249" width="146" height="51" rx="10"/><text x="260.33" y="269.6" class="badge">typed, validated</text><text x="260.33" y="290.6" class="badge">facts</text></g>
+    <g class="gray"><rect class="pill" x="367" y="568" width="154" height="51" rx="10"/><text x="444" y="588.6" class="badge">stale answers vs</text><text x="444" y="609.6" class="badge">local invalidation</text></g>
+  </g>
+</svg>
